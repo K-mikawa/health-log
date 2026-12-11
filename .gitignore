@@ -27,3 +27,12 @@ dist-ssr
 .env.*
 !.env.example
 health-log_*.json
+
+# Android release files and signing keys
+/releases/
+/android/app/release/
+*.apk
+*.jks
+*.keystore
+/release.local.json
+/step10-*.zip

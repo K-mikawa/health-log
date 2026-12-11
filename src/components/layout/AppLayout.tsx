@@ -1,3 +1,5 @@
+import NativeNotificationManager from './NativeNotificationManager'
+import { isNativeNotifications } from '../../services/nativeNotifications'
 import { useEffect } from 'react'
 import { useAppSettings } from '../../hooks/useHealthData'
 import PwaUpdateBanner from './PwaUpdateBanner'
@@ -24,7 +26,7 @@ export default function AppLayout() {
 
       <main className="app-main">
         <PwaUpdateBanner />
-        <ReminderBanner />
+        {isNativeNotifications ? <NativeNotificationManager /> : <ReminderBanner />}
         <Outlet />
       </main>
 

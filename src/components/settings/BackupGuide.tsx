@@ -1,8 +1,9 @@
+import { isNativeBackup } from '../../services/nativeBackup'
 import { BookOpen, Download, Upload, ShieldCheck, ChevronDown, ArrowRight, FileJson, FolderOpen, CheckCircle, AlertTriangle, HeartPulse, Smile, Settings, Smartphone, Cloud, Laptop, Hand, ArrowDown, Database } from 'lucide-react'
 
 export default function BackupGuide() {
   return (
-    <details className="backup-guide" open>
+    <details className="backup-guide">
       <summary><BookOpen size={20}/> バックアップ・復元の使い方 <ChevronDown size={16} className="backup-guide-chevron"/></summary>
       <div className="backup-guide-body visual-backup">
         <div className="backup-hero">
@@ -12,8 +13,8 @@ export default function BackupGuide() {
           <p>大切な記録のコピーを作ることです。スマホが壊れても、別の場所に保存したコピーがあれば、保存した時点の血圧・お通じ・設定を戻せます。</p>
         </div>
         <h4><Download size={22}/> 記録を保存する</h4>
-        <div className="backup-step"><span>1</span><div><strong>保存ボタンを押す</strong><div className="backup-demo"><small>データ管理　（操作例）</small><strong>バックアップ</strong><div className="backup-demo-button">バックアップを保存</div><Hand size={25}/></div><p>このガイドの下にある本物のボタンを押します。</p></div></div>
-        <div className="backup-step"><span>2</span><div><strong>保存されたファイルを探す</strong><div className="backup-file"><FileJson size={32}/><div><strong>health-log_… .json</strong><small>これが健康記録のコピーです。</small></div></div><p>スマホの「ファイル」アプリやブラウザのダウンロード履歴を確認します。保存先は端末によって異なります。</p></div></div>
+        <div className="backup-step"><span>1</span><div><strong>保存ボタンを押す</strong><div className="backup-demo"><small>データ管理　（操作例）</small><strong>バックアップ</strong><div className="backup-demo-button">{isNativeBackup ? 'バックアップを保存・共有' : 'バックアップを保存'}</div><Hand size={25}/></div><p>このガイドの下にある本物のボタンを押します。</p></div></div>
+        <div className="backup-step"><span>2</span><div><strong>保存されたファイルを探す</strong><div className="backup-file"><FileJson size={32}/><div><strong>health-log_… .json</strong><small>これが健康記録のコピーです。</small></div></div><p>{isNativeBackup ? '共有画面で信頼できる保存先を選びます。共有画面を閉じただけでは保存されません。保存先のアプリでファイルを確認してください。' : 'スマホの「ファイル」アプリやブラウザのダウンロード履歴を確認します。保存先は端末によって異なります。'}</p></div></div>
         <div className="backup-step"><span>3</span><div><strong>別の場所にも保管する</strong><div className="backup-storage"><div><Cloud size={36}/>個人用クラウド</div><div><Laptop size={36}/>自分のパソコン</div></div><p>スマホ本体だけに保存すると、スマホをなくしたときにコピーも失う可能性があります。信頼できる別の場所にも保存しましょう。</p></div></div>
         <h4><Smartphone size={22}/> スマホを買い替えたら</h4>
         <div className="backup-journey"><div><Smartphone/><strong>古いスマホ</strong><small>保存する</small></div><ArrowRight/><div><FileJson/><strong>コピー</strong><small>移す</small></div><ArrowRight/><div><Smartphone/><strong>新しいスマホ</strong><small>復元する</small></div></div>

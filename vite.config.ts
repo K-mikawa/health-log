@@ -1,11 +1,23 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
+import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
-  base: '/health-log/',
-  plugins: [react(), tailwindcss(), VitePWA({
+export default defineConfig(({ mode }) => {
+  const native = mode === 'native'
+  const appPackage = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+  if (typeof appPackage.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(appPackage.version)) {
+    throw new Error('package.json version must use X.Y.Z format')
+  }
+  return {
+  define: { __APP_VERSION__: JSON.stringify(appPackage.version) },
+  base: native ? './' : '/health-log/',
+  resolve: {
+    alias: native ? [{ find: /^\.\/PwaUpdateBanner$/, replacement: fileURLToPath(new URL('./src/components/layout/NativePwaUpdateBanner.tsx', import.meta.url)) }] : [],
+  },
+  plugins: [react(), tailwindcss(), ...(!native ? [VitePWA({
     registerType: 'prompt',
     injectRegister: false,
     includeAssets: ['favicon.png', 'apple-touch-icon.png'],
@@ -21,6 +33,7 @@ export default defineConfig({
       ],
     },
     workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'], cleanupOutdatedCaches: true },
-  })],
+  })] : [])],
   server: { host: '0.0.0.0', port: 5173 },
+  }
 })

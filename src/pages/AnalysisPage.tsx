@@ -195,7 +195,7 @@ export default function AnalysisPage() {
       {/* ページ見出し */}
 
       <div className="page-heading">
-        <div className="analysis-guide-heading"><h2>分析</h2><Link className="analysis-guide-link" to={`/settings/guide?topic=${analysisType}`}><BookOpen size={17} />グラフの見方</Link></div>
+        <div className="analysis-guide-heading"><h2>分析</h2><Link className="analysis-guide-link" to={`/settings/usage?topic=${analysisType}`}><BookOpen size={17} />グラフの見方</Link></div>
 
         <p>
           健康記録の統計と傾向を確認

@@ -25,7 +25,7 @@ export default function SettingsPage() {
           )
         })}
       </section>
-      <p className="settings-footer muted-text">まいにち健康記録　Version 0.1.0</p>
+      <p className="settings-footer muted-text">まいにち健康記録　Version {__APP_VERSION__}</p>
     </div>
   )
 }

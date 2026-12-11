@@ -987,7 +987,7 @@ export default function BloodPressureAnalysis({
             ? <ChevronUp size={20} />
             : <ChevronDown size={20} />}
         </button>
-      <Link className="analysis-detail-guide-link" to="/settings/guide?topic=bloodPressure">
+      <Link className="analysis-detail-guide-link" to="/settings/usage?topic=bloodPressure">
         <BookOpen size={15} aria-hidden="true" />
         グラフの見方
         <ChevronRight size={14} aria-hidden="true" />

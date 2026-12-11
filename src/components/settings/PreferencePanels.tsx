@@ -1,3 +1,4 @@
+import { isNativeNotifications, requestNativeNotificationPermission } from '../../services/nativeNotifications'
 import { useState } from 'react'
 import type { AppSettings, Period, Theme, FontSize } from '../../types/health'
 import { PERIOD_OPTIONS } from '../../types/health'
@@ -18,6 +19,10 @@ export default function PreferencePanels({ settings, section }: { settings: AppS
     finally { setBusy(false) }
   }
   async function requestPermission() {
+    if (isNativeNotifications) {
+      try { setPermission(await requestNativeNotificationPermission() ? '通知を許可しました' : '端末の設定から通知を許可してください。') } catch { setPermission('通知権限を確認できませんでした。') }
+      return
+    }
     if (!('Notification' in window) || !window.isSecureContext) { setPermission('この環境ではOS通知を利用できません。アプリ内通知は利用できます。'); return }
     try { const result = await Notification.requestPermission(); setPermission(result === 'granted' ? '通知を許可しました' : '通知が許可されていません。アプリ内通知は利用できます。') }
     catch { setPermission('OS通知を利用できません。アプリ内通知は利用できます。') }
@@ -41,7 +46,7 @@ export default function PreferencePanels({ settings, section }: { settings: AppS
       <button className="secondary-button" onClick={() => {setSys('135');setDia('85');void save({systolicThreshold:135,diastolicThreshold:85})}}>初期値に戻す（135 / 85）</button>
     </>}
     {section === 'notifications' && <>
-      <p className="muted-text">未記録の場合のみ、各項目につき記録日ごとに1回お知らせします。アプリを閉じている間やバックグラウンドでは通知を保証できません。開いた際に未通知の項目を確認します。</p>
+      <p className="muted-text">{isNativeNotifications ? '未記録の項目を指定時刻に通知します。今後30日分を予約し、アプリを開くたびに更新します。端末の省電力設定などにより遅れる場合があります。' : '未記録の場合のみ、各項目につき記録日ごとに1回お知らせします。アプリを閉じている間やバックグラウンドでは通知を保証できません。開いた際に未通知の項目を確認します。'}</p>
       {reminderKeys.map(key => <div className="reminder-rule" key={key}>
         <label>{reminderLabels[key]}<input type="checkbox" checked={reminders[key].enabled} onChange={e => void save({reminders:{...reminders,[key]:{...reminders[key],enabled:e.target.checked}}})}/></label>
         <label>通知時刻<input type="time" value={reminders[key].time} onChange={e => {if(e.target.value) void save({reminders:{...reminders,[key]:{...reminders[key],time:e.target.value}}})}}/></label>

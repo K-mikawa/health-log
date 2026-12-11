@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">まいにち健康記録</string>
+    <string name="title_activity_main">まいにち健康記録</string>
+    <string name="package_name">jp.kmikawa.healthlog</string>
+    <string name="custom_url_scheme">jp.kmikawa.healthlog</string>
+</resources>

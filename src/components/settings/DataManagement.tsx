@@ -1,3 +1,4 @@
+import { isNativeBackup, shareBackup } from '../../services/nativeBackup'
 import { useState } from 'react'
 import BackupGuide from './BackupGuide'
 import { DatabaseBackup, Upload } from 'lucide-react'
@@ -19,15 +20,22 @@ export default function DataManagement() {
     void run(async () => {
       const b = await createBackup()
       const stamp = getLocalDateTime().replace(/:/g, '-').replace('T','_')
-      downloadFile(`health-log_${stamp}.json`, JSON.stringify(b, null, 2), 'application/json')
-      setMessage('ファイルの保存を開始しました。保存先をご確認ください。')
+      const name = `health-log_${stamp}.json`
+      const text = JSON.stringify(b, null, 2)
+      if (isNativeBackup) {
+        await shareBackup(name, text)
+        setMessage('共有先でファイルが保存されたことをご確認ください。')
+      } else {
+        downloadFile(name, text, 'application/json')
+        setMessage('ファイルの保存を開始しました。保存先をご確認ください。')
+      }
     })
   }
   return <div className="data-management">
     <BackupGuide/>
     <h3><DatabaseBackup size={19}/> バックアップ</h3>
     <p className="muted-text">血圧・お通じ・設定をひとつのファイルに保存します。</p>
-    <button className="primary-button" disabled={busy} onClick={saveBackup}>バックアップを保存</button>
+    <button className="primary-button" disabled={busy} onClick={saveBackup}>{isNativeBackup ? 'バックアップを保存・共有' : 'バックアップを保存'}</button>
     <hr/>
     <h3><Upload size={19}/> データ復元</h3>
     <p className="muted-text">以前保存したバックアップファイルを選んでください。復元すると今の記録と設定は置き換わります。先に今の記録も保存してください。</p>

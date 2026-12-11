@@ -1,0 +1,60 @@
+.usage-guide { min-width: 0; }
+.usage-guide .guide-shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.usage-guide .guide-section { scroll-margin-top: calc(var(--header-height) + 30px); }
+.usage-demo { margin: 12px 0; border: 1px solid var(--color-border); border-radius: 16px; overflow: hidden; }
+.usage-demo figcaption { padding: 10px 12px; background: var(--color-primary-light); color: var(--color-primary); font-weight: 700; }
+.usage-screen { padding: 12px; display: grid; gap: 10px; background: var(--color-background); min-width: 0; }
+.usage-mark { display: flex; align-items: center; gap: 7px; padding: 8px; border: 1px solid var(--color-primary); border-radius: 9px; background: var(--color-primary-light); color: var(--color-text); font-size: calc(14px * var(--font-scale,1)); font-weight: 650; }
+.usage-mark b { display: grid; place-items: center; flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--color-primary-dark); color: white; }
+.usage-mark span { flex: 1; }
+.usage-mark svg { flex-shrink: 0; color: var(--color-primary); }
+.usage-field,.usage-action { min-width: 0; height: auto; overflow-wrap: anywhere; }
+.usage-options { display: flex; flex-wrap: wrap; gap: 5px; }
+.usage-options .option-button { flex: 1 0 auto; padding: 7px; text-align: center; min-width: 0; }
+.usage-stamps,.usage-nav,.usage-values { display: flex; justify-content: space-around; gap: 4px; flex-wrap: wrap; }
+.usage-stamps > div,.usage-nav > span { display: grid; justify-items: center; padding: 4px; font-size: calc(12px * var(--font-scale,1)); }
+.usage-selected { outline: 2px solid var(--color-primary); border-radius: 5px; background: var(--color-primary-light); }
+.usage-values { font-size: calc(25px * var(--font-scale,1)); }
+.usage-calendar { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px; text-align: center; }
+.usage-calendar > div { min-height: 64px; display: flex; flex-direction: column; align-items: center; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-panel); font-size: calc(11px * var(--font-scale,1)); }
+.usage-month { text-align: center; font-weight: 700; }
+.usage-screen .systolic { color: var(--color-systolic); }
+.usage-screen .diastolic { color: var(--color-diastolic); }
+.usage-screen .pulse { color: var(--color-pulse); }
+.usage-screen .bp-input-grid { gap: 5px; }
+.usage-screen .bp-number-input { padding: 6px 2px; text-align: center; min-width: 0; font-size: calc(22px * var(--font-scale,1)); }
+.usage-screen .form-field { min-width: 0; font-size: calc(12px * var(--font-scale,1)); }
+.usage-screen .primary-button { pointer-events: none; }
+
+/* Distinguish instructional annotations from the reproduced app UI. */
+.usage-guide {
+  --usage-note-bg: #fff3df;
+  --usage-note-text: #854615;
+  --usage-note-border: #d18a32;
+  --usage-note-number: #a85b18;
+}
+:root[data-theme='dark'] .usage-guide {
+  --usage-note-bg: #423020;
+  --usage-note-text: #ffdbad;
+  --usage-note-border: #cf9957;
+  --usage-note-number: #a85b18;
+}
+
+.usage-guide .usage-mark {
+  background: var(--usage-note-bg);
+  color: var(--usage-note-text);
+  border-color: var(--usage-note-border);
+}
+.usage-guide .usage-mark b { background: var(--usage-note-number); color: #fff; }
+.usage-guide .usage-mark svg { color: var(--usage-note-text); }
+
+/* Place the arrow immediately after the instruction text. */
+.usage-guide .usage-mark span { flex: 1; min-width: 0; }
+.usage-guide .usage-mark > svg { display: none; }
+.usage-guide .usage-mark span::after {
+  content: "↓";
+  display: inline;
+  margin-inline-start: 0.15em;
+  font-weight: 800;
+  color: var(--usage-note-text);
+}

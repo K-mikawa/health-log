@@ -994,7 +994,7 @@ export default function BowelAnalysis({
           ? <ChevronUp size={20} />
           : <ChevronDown size={20} />}
       </button>
-      <Link className="analysis-detail-guide-link" to="/settings/guide?topic=bowel">
+      <Link className="analysis-detail-guide-link" to="/settings/usage?topic=bowel">
         <BookOpen size={15} aria-hidden="true" />
         グラフの見方
         <ChevronRight size={14} aria-hidden="true" />
