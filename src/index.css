@@ -858,9 +858,22 @@ p {
 }
 :root[data-theme='dark'] .segmented-control,
 :root[data-theme='dark'] .empty-icon { background: var(--color-background); }
+/* Dark mode: foreground follows the actual button background. */
+:root[data-theme='dark'] .segment-button.selected {
+  color: var(--color-primary);
+}
 :root[data-theme='dark'] .primary-button,
-:root[data-theme='dark'] .segment-button.selected,
-:root[data-theme='dark'] .period-button.selected { color: #142c29; }
+:root[data-theme='dark'] .period-button.selected,
+:root[data-theme='dark'] .home-record-button,
+:root[data-theme='dark'] .calendar-day-cell.is-today .calendar-day-number {
+  color: #142c29;
+}
+:root[data-theme='dark'] .primary-button:hover,
+:root[data-theme='dark'] .home-record-button:hover,
+:root[data-theme='dark'] .backup-demo-button {
+  background: var(--color-primary);
+  color: #142c29;
+}
 :root[data-theme='dark'] .form-message { background: var(--color-background); color: var(--color-text); border-color: var(--color-border); }
 
 .header-logo { flex-shrink: 0; overflow: hidden; }
