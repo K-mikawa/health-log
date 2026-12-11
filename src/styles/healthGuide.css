@@ -1,0 +1,33 @@
+.health-guide,.guide-section,.guide-topics {display:flex;flex-direction:column;gap:12px;min-width:0}
+.guide-section {padding:16px 0;border-top:1px solid var(--color-border);font-size:calc(14px * var(--font-scale,1));line-height:1.8;overflow-wrap:anywhere}
+.guide-section h3 {font-size:calc(17px * var(--font-scale,1));font-weight:700;color:var(--color-primary)}
+.guide-section h4 {font-weight:700;margin:8px 0 0}
+.guide-note {background:var(--color-background);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.guide-figure {width:100%;max-width:320px;align-self:center;color:var(--color-text)}
+.guide-stamps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;justify-items:center}
+.guide-topics details {border:1px solid var(--color-border);border-radius:10px;padding:0 12px;background:var(--color-panel)}
+.guide-topics summary {cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
+.guide-topics details p {padding:0 0 12px}
+.guide-hero {padding:22px 18px;border-radius:18px;background:var(--color-primary-light);color:var(--color-primary);display:flex;flex-direction:column;gap:10px}
+.guide-hero h3 {font-size:calc(22px * var(--font-scale,1));line-height:1.5;font-weight:750}
+.guide-hero p {color:var(--color-text);font-size:calc(13px * var(--font-scale,1))}
+.guide-shortcuts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.guide-shortcuts button {display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-background);color:var(--color-primary);font-size:calc(12px * var(--font-scale,1));font-weight:600}
+.guide-section[id],.guide-analysis-title {scroll-margin-top:calc(var(--header-height,68px) + env(safe-area-inset-top,0px) + 20px)}
+.guide-section h3,.guide-analysis-title {display:flex;align-items:center;gap:8px}
+.guide-section h3 svg,.guide-analysis-title svg,.guide-time svg,.guide-topic-body svg {flex-shrink:0}
+.guide-time {display:flex;align-items:center;gap:14px;padding:15px;border-radius:15px;background:var(--color-background);border:1px solid var(--color-border)}
+.guide-time strong {display:block;font-size:calc(16px * var(--font-scale,1));margin-bottom:3px}
+.guide-time.morning {background:#fff3df;color:#855413;border-color:#f4d8a4}
+.guide-time.night {background:#e8eefb;color:#36588d;border-color:#cddbf4}
+.guide-time.daytime {background:#e8f5f2;color:#19685e;border-color:#c8e5df}
+[data-theme='dark'] .guide-time.morning {background:#382d1e;color:#ffd18a;border-color:#665033}
+[data-theme='dark'] .guide-time.night {background:#24324c;color:#bfd3ff;border-color:#435a80}
+[data-theme='dark'] .guide-time.daytime {background:#193a35;color:#a4e4d7;border-color:#326359}
+.guide-routine {display:grid;gap:8px}
+.guide-figure {background:var(--color-background);border-radius:16px;padding:10px}
+.guide-stamps {background:var(--color-background);padding:12px 4px;border-radius:14px}
+.guide-analysis-title {padding:12px;border-radius:12px;background:var(--color-primary-light);color:var(--color-primary)}
+.guide-topic-body p {display:flex;align-items:flex-start;gap:8px}
+.guide-topic-body svg {color:var(--color-primary);margin-top:4px}
+.guide-topic-body p:last-child svg {color:#c28a38}

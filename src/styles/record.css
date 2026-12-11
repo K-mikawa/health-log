@@ -1,0 +1,839 @@
+/* ============================================
+   記録画面専用スタイル
+   ============================================ */
+
+
+/* ============================================
+   1. フォームの基本構造
+   ============================================ */
+
+.record-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.record-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+}
+
+.record-fieldset:disabled {
+  opacity: 0.75;
+}
+
+.record-form-anchor {
+  scroll-margin-top:
+    calc(var(--header-height) + 20px);
+}
+
+
+/* ============================================
+   2. 入力項目
+   ============================================ */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.form-field label,
+.form-label {
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.optional-label {
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 400;
+}
+
+.field-help {
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+  line-height: 1.7;
+}
+
+
+/* ============================================
+   3. 共通入力欄
+   ============================================ */
+
+.form-input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 11px 12px;
+
+  color: var(--color-text);
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+
+  font-size: calc(16px * var(--font-scale, 1));
+  line-height: 1.5;
+
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.form-input:focus {
+  outline: none;
+
+  border-color: var(--color-primary);
+
+  background: var(--color-panel);
+
+  box-shadow:
+    0 0 0 3px var(--color-primary-light);
+}
+
+.form-input::placeholder {
+  color: var(--color-muted);
+
+  opacity: 0.65;
+}
+
+.form-input:disabled {
+  opacity: 0.65;
+}
+
+.form-input[type='date'],
+.form-input[type='datetime-local'] {
+  appearance: auto;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.form-textarea {
+  min-height: 88px;
+
+  resize: vertical;
+}
+
+
+/* ============================================
+   4. 小型操作ボタン
+   ============================================ */
+
+.small-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-height: 32px;
+
+  padding: 5px 9px;
+
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.small-action-button:hover {
+  filter: brightness(0.96);
+}
+
+
+/* ============================================
+   5. 血圧・脈拍の入力欄
+   ============================================ */
+
+.bp-input-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.bp-input-grid .form-field {
+  align-items: center;
+}
+
+.bp-input-grid .form-field label {
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.bp-number-input {
+  min-height: 68px;
+
+  padding: 10px 3px;
+
+  font-size: calc(30px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+
+  text-align: center;
+
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.bp-number-input::-webkit-inner-spin-button,
+.bp-number-input::-webkit-outer-spin-button {
+  margin: 0;
+
+  -webkit-appearance: none;
+}
+
+.bp-number-input.systolic {
+  color: var(--color-systolic);
+}
+
+.bp-number-input.diastolic {
+  color: var(--color-diastolic);
+}
+
+.bp-number-input.pulse {
+  color: var(--color-pulse);
+}
+
+.input-unit {
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+
+  white-space: nowrap;
+}
+
+
+/* ============================================
+   6. 選択式ボタン
+   ============================================ */
+
+.option-grid {
+  display: grid;
+
+  gap: 6px;
+}
+
+.timing-options {
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+}
+
+.arm-options {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+.option-button {
+  min-height: 42px;
+
+  padding: 8px 4px;
+
+  color: var(--color-muted);
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.option-button.selected {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+
+  border-color: var(--color-primary);
+}
+
+.option-button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+
+/* ============================================
+   7. お通じスタンプ
+   ============================================ */
+
+.bowel-stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  flex-shrink: 0;
+}
+
+.bowel-stamp svg {
+  display: block;
+
+  flex-shrink: 0;
+}
+
+.bowel-stamp-label {
+  color: var(--color-text);
+
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+.bowel-condition-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.bowel-condition-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 118px;
+
+  padding: 12px 8px;
+
+  background: var(--color-panel);
+
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.bowel-condition-button.selected {
+  background: var(--color-primary-light);
+
+  border-color: var(--color-primary);
+}
+
+.bowel-condition-button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.bowel-condition-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.stamp-selected-icon {
+  position: absolute;
+
+  top: 8px;
+  right: 8px;
+
+  color: var(--color-primary);
+}
+
+
+/* ============================================
+   8. 日別排便状態
+   ============================================ */
+
+.day-status-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 14px 12px;
+
+  background: var(--color-background);
+
+  border-radius: 10px;
+
+  font-size: calc(13px * var(--font-scale, 1));
+}
+
+.day-status-summary > span {
+  color: var(--color-muted);
+}
+
+.day-status-summary strong {
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.day-status-occurred {
+  color: var(--color-primary);
+}
+
+.day-status-none {
+  color: var(--color-diastolic);
+}
+
+.day-status-unknown {
+  color: var(--color-muted);
+}
+
+
+/* ============================================
+   9. 保存・エラーメッセージ
+   ============================================ */
+
+.form-message {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  padding: 12px 13px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.6;
+}
+
+.form-message > svg {
+  flex-shrink: 0;
+
+  margin-top: 1px;
+}
+
+.form-message > span {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.success-message {
+  color: #247b58;
+  background: #edf8f2;
+
+  border-color: #cce8d8;
+}
+
+.error-message {
+  color: #b83c3c;
+  background: #fff0f0;
+
+  border-color: #f2caca;
+}
+
+.message-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+
+  margin: -2px -4px -2px 0;
+
+  padding: 0;
+
+  color: inherit;
+  background: transparent;
+
+  border: none;
+
+  font-size: calc(20px * var(--font-scale, 1));
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.option-button:disabled,
+.bowel-condition-button:disabled,
+.small-action-button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   10. 記録一覧の基本構造
+   ============================================ */
+
+.record-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.record-count {
+  color: var(--color-muted);
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.record-list-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 13px;
+
+  background: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.record-list-item.editing {
+  background: var(--color-primary-light);
+
+  border-color: var(--color-primary);
+}
+
+.record-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 6px;
+}
+
+.record-date {
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 500;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.record-empty {
+  padding: 25px 10px;
+
+  color: var(--color-muted);
+
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.8;
+
+  text-align: center;
+}
+
+
+/* ============================================
+   11. 編集・削除ボタン
+   ============================================ */
+
+.record-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  flex-shrink: 0;
+}
+
+.record-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  color: var(--color-muted);
+  background: transparent;
+
+  border: none;
+  border-radius: 8px;
+}
+
+.record-icon-button:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.record-icon-button.delete-button {
+  color: var(--color-systolic);
+}
+
+.record-icon-button.delete-button:hover {
+  color: #b83c3c;
+  background: #ffe7e7;
+}
+
+.record-icon-button:disabled {
+  opacity: 0.4;
+
+  cursor: not-allowed;
+}
+
+
+/* ============================================
+   12. 血圧記録の数値表示
+   ============================================ */
+
+.bp-record-values {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.bp-record-pressure {
+  display: flex;
+  align-items: baseline;
+
+  gap: 5px;
+}
+
+.bp-record-pressure strong {
+  font-size: calc(28px * var(--font-scale, 1));
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.pressure-separator {
+  color: var(--color-muted);
+
+  font-size: calc(18px * var(--font-scale, 1));
+}
+
+.bp-record-pulse {
+  display: flex;
+  align-items: baseline;
+
+  gap: 5px;
+}
+
+.bp-record-pulse strong {
+  font-size: calc(22px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+   13. 記録の補足情報
+   ============================================ */
+
+.record-tags {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+}
+
+.record-tag {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 23px;
+
+  padding: 3px 8px;
+
+  color: var(--color-muted);
+  background: var(--color-panel);
+
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 500;
+}
+
+.editing-tag {
+  color: var(--color-primary);
+
+  border-color: var(--color-primary);
+}
+
+.record-memo {
+  color: var(--color-muted);
+
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   14. お通じ記録の表示
+   ============================================ */
+
+.bowel-record-content {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.bowel-record-description {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.bowel-record-description > strong {
+  font-size: calc(15px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+
+/* ============================================
+   15. 小型スマートフォン
+   ============================================ */
+
+@media (max-width: 360px) {
+  .bp-input-grid {
+    gap: 6px;
+  }
+
+  .bp-number-input {
+    min-height: 60px;
+
+    font-size: calc(26px * var(--font-scale, 1));
+  }
+
+  .bp-record-pressure strong {
+    font-size: calc(24px * var(--font-scale, 1));
+  }
+
+  .bp-record-pulse strong {
+    font-size: calc(19px * var(--font-scale, 1));
+  }
+
+  .record-list-item {
+    padding: 10px;
+  }
+
+  .record-date {
+    font-size: calc(10px * var(--font-scale, 1));
+  }
+
+  .record-icon-button {
+    width: 34px;
+    height: 36px;
+  }
+
+  .bowel-condition-button {
+    min-height: 108px;
+  }
+}
+
+
+/* ============================================
+   16. PC・大型画面
+   ============================================ */
+
+@media (min-width: 640px) {
+  .bp-number-input {
+    min-height: 80px;
+
+    font-size: calc(38px * var(--font-scale, 1));
+  }
+
+  .bowel-condition-grid {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .record-date {
+    font-size: calc(12px * var(--font-scale, 1));
+  }
+
+  .record-list-item {
+    padding: 16px;
+  }
+
+  .bp-record-pressure strong {
+    font-size: calc(32px * var(--font-scale, 1));
+  }
+}
+
+
+/* ============================================
+   17. アニメーション抑制設定
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .form-input,
+  .option-button,
+  .bowel-condition-button {
+    transition: none;
+  }
+}
+/* 排便量：コンパクトな横一列 */
+.bowel-amount-field { display:flex; align-items:center; gap:12px; font-size: calc(14px * var(--font-scale, 1)); font-weight:600; }
+.bowel-amount-field > span { flex-shrink:0; }
+.bowel-amount-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; flex:1; }
+.bowel-amount-options .option-button { min-height:36px; padding:5px; }

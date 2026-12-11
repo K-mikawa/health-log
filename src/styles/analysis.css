@@ -1,0 +1,663 @@
+/* ============================================
+   分析画面専用スタイル
+   ============================================ */
+
+
+/* ============================================
+   1. 基本レイアウト
+   ============================================ */
+
+.analysis-page {
+  min-width: 0;
+}
+
+.analysis-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.analysis-content[hidden] {
+  display: none;
+}
+
+.analysis-section-title {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: calc(16px * var(--font-scale, 1));
+  font-weight: 700;
+
+  line-height: 1.5;
+}
+
+.analysis-subtitle {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.analysis-date-range {
+  color: var(--color-muted);
+
+  font-size: calc(12px * var(--font-scale, 1));
+
+  text-align: center;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+   2. 選択ボタン
+   ============================================ */
+
+.analysis-three-options {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+.analysis-option-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 5px;
+}
+
+.analysis-option-grid .period-button {
+  min-height: 36px;
+
+  padding: 5px 2px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+
+/* ============================================
+   3. 統計テーブル
+   ============================================ */
+
+.analysis-table-wrapper {
+  width: 100%;
+
+  min-width: 0;
+
+  overflow-x: auto;
+}
+
+.analysis-statistics-table {
+  width: 100%;
+
+  table-layout: fixed;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-statistics-table
+th:first-child {
+  width: 32%;
+}
+
+.analysis-statistics-table th,
+.analysis-statistics-table td {
+  padding: 13px 3px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.analysis-statistics-table td:not(:first-child) {
+  font-weight: 600;
+}
+
+
+/* ============================================
+   4. 統計カード
+   ============================================ */
+
+.analysis-stat-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 9px;
+}
+
+.analysis-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 84px;
+
+  padding: 12px 5px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 12px;
+}
+
+.analysis-stat-card > span {
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+
+  text-align: center;
+}
+
+.analysis-stat-card > strong {
+  color: var(--color-text);
+
+  font-size: calc(27px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-stat-card small {
+  margin-left: 4px;
+
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 400;
+}
+
+
+/* ============================================
+   5. 統計値の行
+   ============================================ */
+
+.analysis-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 5px 0;
+
+  font-size: calc(13px * var(--font-scale, 1));
+}
+
+.analysis-value-row > span {
+  flex: 1;
+
+  min-width: 0;
+
+  line-height: 1.5;
+}
+
+.analysis-value-row > strong {
+  flex-shrink: 0;
+
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-divider {
+  width: 100%;
+  height: 1px;
+
+  background:
+    var(--color-border);
+}
+
+
+/* ============================================
+   6. グラフ共通
+   ============================================ */
+
+.analysis-chart-panel {
+  min-width: 0;
+}
+
+.analysis-chart-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.analysis-chart {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  flex-shrink: 0;
+
+  font-size: calc(11px * var(--font-scale, 1));
+}
+
+.analysis-chart .recharts-responsive-container {
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+.analysis-chart .recharts-wrapper {
+  max-width: 100%;
+}
+
+.analysis-chart
+.recharts-cartesian-axis-tick-value {
+  fill: var(--color-muted);
+}
+
+.analysis-empty-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 150px;
+
+  padding: 15px;
+
+  color: var(--color-muted);
+
+  background:
+    var(--color-background);
+
+  border-radius: 12px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+
+  text-align: center;
+}
+
+
+/* ============================================
+   7. 箱ひげ図
+   ============================================ */
+
+.analysis-boxplot {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: visible;
+}
+
+
+/* ============================================
+   8. 基準値以上の割合
+   ============================================ */
+
+.analysis-note {
+  padding: 12px;
+
+  color: var(--color-primary);
+
+  background:
+    var(--color-primary-light);
+
+  border-radius: 9px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.analysis-rate-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.analysis-rate-track {
+  width: 100%;
+  height: 10px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.analysis-rate-track > div {
+  height: 100%;
+
+  border-radius: inherit;
+}
+
+
+/* ============================================
+   9. お通じの状態別集計
+   ============================================ */
+
+.analysis-condition-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.analysis-condition-row {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.analysis-condition-row .bowel-stamp {
+  flex-shrink: 0;
+}
+
+.analysis-condition-label {
+  flex-shrink: 0;
+
+  width: 32px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.analysis-condition-track {
+  flex: 1;
+
+  min-width: 12px;
+  height: 8px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.analysis-condition-track > div {
+  height: 100%;
+
+  border-radius: inherit;
+}
+
+.analysis-condition-count {
+  flex-shrink: 0;
+
+  min-width: 30px;
+
+  font-size: calc(11px * var(--font-scale, 1));
+
+  text-align: right;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-condition-percentage {
+  flex-shrink: 0;
+
+  width: 48px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+
+  text-align: right;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+   10. 最終排便
+   ============================================ */
+
+.analysis-latest-bowel {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+.analysis-latest-bowel
+> .bowel-stamp {
+  flex-shrink: 0;
+}
+
+.analysis-latest-bowel > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.analysis-latest-condition {
+  font-size: calc(14px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.analysis-elapsed-time {
+  color: var(--color-text);
+
+  font-size: calc(20px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+   11. ドーナツグラフ
+   ============================================ */
+
+.analysis-donut-layout {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.analysis-donut-chart {
+  position: relative;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+.analysis-donut-center {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 3px;
+
+  pointer-events: none;
+}
+
+.analysis-donut-center > strong {
+  font-size: calc(24px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-donut-center > span {
+  color: var(--color-muted);
+
+  font-size: calc(10px * var(--font-scale, 1));
+
+  white-space: nowrap;
+}
+
+.analysis-donut-legend {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  flex: 0 0 43%;
+
+  min-width: 0;
+}
+
+.analysis-donut-row {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.analysis-donut-row > i {
+  width: 9px;
+  height: 9px;
+
+  flex-shrink: 0;
+
+  border-radius: 3px;
+}
+
+.analysis-donut-row > span {
+  flex: 1;
+}
+
+.analysis-donut-row > strong {
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+   12. 小型スマートフォン
+   ============================================ */
+
+@media (max-width: 360px) {
+  .analysis-statistics-table th,
+  .analysis-statistics-table td {
+    font-size: calc(11px * var(--font-scale, 1));
+  }
+
+  .analysis-value-row,
+  .analysis-value-row > strong {
+    font-size: calc(12px * var(--font-scale, 1));
+  }
+
+  .analysis-stat-card > strong {
+    font-size: calc(24px * var(--font-scale, 1));
+  }
+
+  .analysis-condition-row {
+    gap: 4px;
+  }
+
+  .analysis-condition-label {
+    font-size: calc(11px * var(--font-scale, 1));
+  }
+
+  .analysis-condition-percentage {
+    width: 42px;
+
+    font-size: calc(11px * var(--font-scale, 1));
+  }
+
+  .analysis-donut-row {
+    font-size: calc(11px * var(--font-scale, 1));
+  }
+
+  .analysis-donut-row > strong {
+    font-size: calc(11px * var(--font-scale, 1));
+  }
+
+  .analysis-donut-center > strong {
+    font-size: calc(20px * var(--font-scale, 1));
+  }
+}
+
+
+/* ============================================
+   13. PC・大型画面
+   ============================================ */
+
+@media (min-width: 640px) {
+  .analysis-statistics-table th,
+  .analysis-statistics-table td {
+    padding: 15px 6px;
+
+    font-size: calc(14px * var(--font-scale, 1));
+  }
+
+  .analysis-stat-card > strong {
+    font-size: calc(32px * var(--font-scale, 1));
+  }
+
+  .analysis-stat-card > span {
+    font-size: calc(13px * var(--font-scale, 1));
+  }
+
+  .analysis-value-row,
+  .analysis-value-row > strong {
+    font-size: calc(14px * var(--font-scale, 1));
+  }
+
+  .analysis-condition-label {
+    width: 42px;
+
+    font-size: calc(14px * var(--font-scale, 1));
+  }
+
+  .analysis-condition-percentage {
+    width: 60px;
+
+    font-size: calc(14px * var(--font-scale, 1));
+  }
+
+  .analysis-donut-legend {
+    gap: 15px;
+  }
+}.analysis-guide-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.analysis-guide-link {display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--color-primary);border-radius:10px;background:var(--color-panel);color:var(--color-primary);font-size:calc(12px * var(--font-scale,1));font-weight:600;min-height:40px}
+
+.analysis-detail-guide-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 5px;
+  color: var(--color-primary);
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+  min-height: 32px;
+  padding: 4px 10px;
+  margin-top: -8px;
+}
+.analysis-detail-guide-link:hover { text-decoration: underline; }

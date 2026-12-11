@@ -1,0 +1,1100 @@
+/* ============================================
+   カレンダー画面専用スタイル
+   ============================================ */
+
+
+/* ============================================
+   1. 表示対象の切り替え
+   ============================================ */
+
+.calendar-filter {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+.calendar-filter .segment-button {
+  gap: 5px;
+
+  font-size: calc(13px * var(--font-scale, 1));
+}
+
+
+/* ============================================
+   2. カレンダーのパネル
+   ============================================ */
+
+.calendar-panel {
+  gap: 12px;
+
+  padding: 14px 10px;
+
+  min-width: 0;
+}
+
+
+/* ============================================
+   3. 年月の選択
+   ============================================ */
+
+.calendar-month-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+.calendar-navigation-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  color: var(--color-primary);
+
+  background:
+    var(--color-primary-light);
+
+  border: none;
+  border-radius: 10px;
+
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+
+.calendar-navigation-button:hover {
+  background:
+    var(--color-border);
+}
+
+.calendar-navigation-button:active {
+  transform: scale(0.95);
+}
+
+.calendar-navigation-button:disabled {
+  opacity: 0.4;
+}
+
+.calendar-month-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  flex: 1;
+
+  min-width: 0;
+
+  color: var(--color-primary);
+}
+
+.calendar-month-picker > svg {
+  flex-shrink: 0;
+}
+
+.calendar-month-picker input {
+  width: 100%;
+  max-width: 180px;
+
+  min-width: 0;
+  min-height: 38px;
+
+  padding: 5px 6px;
+
+  color: var(--color-text);
+
+  background: transparent;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: calc(16px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.calendar-month-picker input:focus {
+  outline:
+    2px solid var(--color-primary);
+
+  outline-offset: 2px;
+}
+
+
+/* ============================================
+   4. カレンダーの操作欄
+   ============================================ */
+
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+.calendar-toolbar .muted-text {
+  font-size: calc(11px * var(--font-scale, 1));
+}
+
+.calendar-today-button {
+  min-height: 32px;
+
+  padding: 5px 14px;
+
+  color: var(--color-primary);
+
+  background: var(--color-panel);
+
+  border:
+    1px solid var(--color-primary);
+
+  border-radius: 8px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.calendar-today-button:hover {
+  background:
+    var(--color-primary-light);
+}
+
+
+/* ============================================
+   5. カレンダー全体
+   ============================================ */
+
+.calendar-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.calendar-weekdays {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: 3px;
+}
+
+.calendar-weekday {
+  padding: 5px 0;
+
+  color: var(--color-muted);
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+
+  text-align: center;
+}
+
+.calendar-weekday.sunday {
+  color: var(--color-systolic);
+}
+
+.calendar-weekday.saturday {
+  color: var(--color-diastolic);
+}
+
+.calendar-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+
+/* ============================================
+   6. 日付セル
+   ============================================ */
+
+.calendar-day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 3px;
+
+  min-width: 0;
+  min-height: 100px;
+
+  padding: 4px 2px;
+
+  color: var(--color-text);
+
+  background: var(--color-panel);
+
+  border:
+    1px solid var(--color-border);
+
+  border-radius: 6px;
+
+  text-align: left;
+
+  overflow: hidden;
+
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.calendar-day-cell:hover {
+  background:
+    var(--color-primary-light);
+}
+
+.calendar-day-cell.selected {
+  background:
+    var(--color-primary-light);
+
+  border-color:
+    var(--color-primary);
+
+  box-shadow:
+    inset 0 0 0 1px
+    var(--color-primary);
+}
+
+.calendar-day-cell.outside-month {
+  background:
+    var(--color-background);
+
+  border-color: transparent;
+
+  cursor: default;
+}
+
+.calendar-day-cell.is-future {
+  background:
+    var(--color-background);
+}
+
+.calendar-day-cell.is-future.selected {
+  border-color:
+    var(--color-primary);
+}
+
+.calendar-day-cell:focus-visible {
+  position: relative;
+
+  z-index: 1;
+
+  outline:
+    2px solid var(--color-primary);
+
+  outline-offset: 1px;
+}
+
+
+/* ============================================
+   7. 日付の数字
+   ============================================ */
+
+.calendar-day-number-row {
+  display: flex;
+  align-items: center;
+
+  min-height: 21px;
+}
+
+.calendar-day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 21px;
+  height: 21px;
+
+  color: var(--color-text);
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-day-cell.sunday
+.calendar-day-number {
+  color: var(--color-systolic);
+}
+
+.calendar-day-cell.saturday
+.calendar-day-number {
+  color: var(--color-diastolic);
+}
+
+.calendar-day-cell.is-future
+.calendar-day-number {
+  opacity: 0.5;
+}
+
+.calendar-day-cell.is-today
+.calendar-day-number {
+  color: #ffffff;
+
+  background:
+    var(--color-primary);
+
+  border-radius: 50%;
+
+  opacity: 1;
+}
+
+
+/* ============================================
+   8. 血圧の日平均値
+   ============================================ */
+
+.calendar-bp-values {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0;
+
+  min-height: 33px;
+
+  line-height: 1.25;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-systolic {
+  color: var(--color-systolic);
+
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 700;
+}
+
+.calendar-diastolic {
+  color: var(--color-diastolic);
+
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 700;
+}
+
+
+/* ============================================
+   9. お通じのスタンプ
+   ============================================ */
+
+.calendar-bowel-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 0;
+
+  min-height: 23px;
+
+  min-width: 0;
+}
+
+.calendar-bowel-stamps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0;
+
+  width: 100%;
+
+  min-width: 0;
+}
+
+.calendar-bowel-stamps .bowel-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 1 22px;
+
+  min-width: 0;
+}
+
+.calendar-bowel-stamps .bowel-stamp svg {
+  display: block;
+
+  width: 100%;
+  max-width: 22px;
+
+  height: auto;
+
+  flex-shrink: 1;
+}
+
+.calendar-bowel-count {
+  color: var(--color-muted);
+
+  font-size: calc(9px * var(--font-scale, 1));
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+
+/* ============================================
+   10. 表示対象による高さの変更
+   ============================================ */
+
+.calendar-grid.filter-bp
+.calendar-day-cell {
+  min-height: 76px;
+}
+
+.calendar-grid.filter-bowel
+.calendar-day-cell {
+  min-height: 68px;
+}
+
+.calendar-grid.filter-bowel
+.calendar-bowel-area {
+  justify-content: center;
+
+  flex: 1;
+}
+
+
+/* ============================================
+   11. カレンダーの凡例
+   ============================================ */
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.calendar-legend > span {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--color-muted);
+
+  font-size: calc(10px * var(--font-scale, 1));
+}
+
+.calendar-legend-note {
+  font-size: calc(9px * var(--font-scale, 1));
+}
+
+.calendar-bowel-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.calendar-bowel-legend-item {
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  color: var(--color-muted);
+
+  font-size: calc(10px * var(--font-scale, 1));
+}
+
+
+/* ============================================
+   12. 選択日の詳細
+   ============================================ */
+
+.calendar-day-detail {
+  gap: 18px;
+}
+
+.calendar-day-detail
+> .panel-heading {
+  flex-wrap: wrap;
+}
+
+.calendar-today-label {
+  margin-left: auto;
+
+  padding: 4px 9px;
+
+  color: var(--color-primary);
+
+  background:
+    var(--color-primary-light);
+
+  border-radius: 6px;
+
+  font-size: calc(10px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.calendar-detail-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.calendar-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+.calendar-detail-heading h3 {
+  font-size: calc(14px * var(--font-scale, 1));
+}
+
+.calendar-detail-count {
+  color: var(--color-primary);
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.calendar-detail-divider {
+  height: 1px;
+
+  background:
+    var(--color-border);
+}
+
+.calendar-detail-empty {
+  padding: 14px 10px;
+
+  color: var(--color-muted);
+
+  background:
+    var(--color-background);
+
+  border-radius: 9px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.7;
+
+  text-align: center;
+}
+
+
+/* ============================================
+   13. 血圧の日平均
+   ============================================ */
+
+.calendar-daily-average {
+  padding: 12px 8px 6px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 12px;
+}
+
+.calendar-daily-average h4 {
+  margin: 0;
+
+  padding-left: 5px;
+
+  color: var(--color-muted);
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.calendar-average-value {
+  font-size: calc(26px * var(--font-scale, 1));
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+   14. 個々の記録
+   ============================================ */
+
+.calendar-detail-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.calendar-detail-record {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 12px;
+
+  border:
+    1px solid var(--color-border);
+
+  border-radius: 12px;
+}
+
+.calendar-record-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.calendar-record-time {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--color-muted);
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-record-time svg {
+  flex-shrink: 0;
+}
+
+.calendar-record-values {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 5px;
+}
+
+.calendar-record-values > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 3px;
+}
+
+.calendar-record-values > div > span {
+  color: var(--color-muted);
+
+  font-size: calc(10px * var(--font-scale, 1));
+}
+
+.calendar-record-values strong {
+  font-size: calc(23px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-record-values small {
+  color: var(--color-muted);
+
+  font-size: calc(10px * var(--font-scale, 1));
+}
+
+.calendar-detail-memo {
+  padding: 9px 10px;
+
+  color: var(--color-text);
+
+  background:
+    var(--color-background);
+
+  border-radius: 8px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   15. お通じの詳細
+   ============================================ */
+
+.calendar-bowel-record {
+  flex-direction: row;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.calendar-bowel-record
+> .bowel-stamp {
+  flex-shrink: 0;
+}
+
+.calendar-bowel-record-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+.calendar-bowel-record-info
+> strong {
+  font-size: calc(15px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.calendar-bowel-status {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 10px;
+}
+
+.calendar-bowel-status > svg {
+  color: var(--color-diastolic);
+
+  flex-shrink: 0;
+}
+
+.calendar-bowel-status strong {
+  font-size: calc(14px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+
+/* ============================================
+   16. 月間統計
+   ============================================ */
+
+.calendar-month-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.calendar-month-group h4 {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.calendar-month-stat-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.calendar-month-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 12px 5px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 10px;
+}
+
+.calendar-month-stat > span {
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+
+  text-align: center;
+}
+
+.calendar-month-stat > strong {
+  font-size: calc(25px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-month-stat small {
+  margin-left: 4px;
+
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 400;
+}
+
+
+/* ============================================
+   17. お通じの記録率
+   ============================================ */
+
+.calendar-recording-summary {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding-top: 6px;
+}
+
+.calendar-recording-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.calendar-recording-heading strong {
+  color: var(--color-primary);
+
+  font-size: calc(18px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-recording-bar {
+  display: flex;
+
+  width: 100%;
+  height: 14px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.calendar-bar-occurred {
+  background:
+    var(--color-primary);
+}
+
+.calendar-bar-none {
+  background:
+    var(--color-diastolic);
+}
+
+.calendar-bar-unrecorded {
+  background: #d8dfe6;
+}
+
+.calendar-recording-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.calendar-recording-legend > span {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--color-muted);
+
+  font-size: calc(10px * var(--font-scale, 1));
+}
+
+.calendar-recording-legend i {
+  display: inline-block;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 2px;
+}
+
+
+/* ============================================
+   18. 小型スマートフォン
+   ============================================ */
+
+@media (max-width: 360px) {
+  .calendar-panel {
+    padding: 12px 6px;
+  }
+
+  .calendar-grid,
+  .calendar-weekdays {
+    gap: 2px;
+  }
+
+  .calendar-day-cell {
+    min-height: 93px;
+
+    padding: 3px 1px;
+  }
+
+  .calendar-systolic,
+  .calendar-diastolic {
+    font-size: calc(12px * var(--font-scale, 1));
+  }
+
+  .calendar-day-number {
+    font-size: calc(11px * var(--font-scale, 1));
+  }
+
+  .calendar-bowel-stamps
+  .bowel-stamp {
+    flex-basis: 18px;
+  }
+
+  .calendar-bowel-stamps
+  .bowel-stamp svg {
+    max-width: 18px;
+  }
+
+  .calendar-bowel-count {
+    font-size: calc(8px * var(--font-scale, 1));
+  }
+
+  .calendar-average-value {
+    font-size: calc(22px * var(--font-scale, 1));
+  }
+
+  .calendar-filter
+  .segment-button {
+    font-size: calc(12px * var(--font-scale, 1));
+  }
+
+  .calendar-bowel-legend {
+    gap: 4px;
+  }
+}
+
+
+/* ============================================
+   19. PC・大型画面
+   ============================================ */
+
+@media (min-width: 640px) {
+  .calendar-panel {
+    padding: 20px 16px;
+  }
+
+  .calendar-grid,
+  .calendar-weekdays {
+    gap: 5px;
+  }
+
+  .calendar-day-cell {
+    min-height: 125px;
+
+    padding: 6px;
+  }
+
+  .calendar-day-number {
+    font-size: calc(14px * var(--font-scale, 1));
+  }
+
+  .calendar-systolic,
+  .calendar-diastolic {
+    font-size: calc(17px * var(--font-scale, 1));
+  }
+
+  .calendar-bp-values {
+    min-height: 43px;
+  }
+
+  .calendar-bowel-stamps
+  .bowel-stamp {
+    flex-basis: 28px;
+  }
+
+  .calendar-bowel-stamps
+  .bowel-stamp svg {
+    max-width: 28px;
+  }
+
+  .calendar-bowel-count {
+    font-size: calc(11px * var(--font-scale, 1));
+  }
+
+  .calendar-grid.filter-bp
+  .calendar-day-cell {
+    min-height: 94px;
+  }
+
+  .calendar-grid.filter-bowel
+  .calendar-day-cell {
+    min-height: 88px;
+  }
+
+  .calendar-average-value {
+    font-size: calc(32px * var(--font-scale, 1));
+  }
+
+  .calendar-record-values strong {
+    font-size: calc(28px * var(--font-scale, 1));
+  }
+
+  .calendar-bowel-legend {
+    gap: 14px;
+  }
+
+  .calendar-bowel-legend-item {
+    font-size: calc(12px * var(--font-scale, 1));
+  }
+}

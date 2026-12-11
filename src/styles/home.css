@@ -1,0 +1,900 @@
+/* ============================================
+   ホーム画面専用スタイル
+   ============================================ */
+
+
+/* ============================================
+   1. 最新の血圧
+   ============================================ */
+
+.latest-measurement-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  padding-top: 12px;
+
+  border-top:
+    1px solid var(--color-border);
+}
+
+.latest-measurement-date {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--color-muted);
+
+  font-size: calc(12px * var(--font-scale, 1));
+
+  font-variant-numeric: tabular-nums;
+}
+
+.latest-measurement-date svg {
+  flex-shrink: 0;
+}
+
+
+/* ============================================
+   2. ホーム画面の見出し
+   ============================================ */
+
+.home-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+
+/* ============================================
+   3. 今日のお通じ
+   ============================================ */
+
+.home-bowel-count {
+  color: var(--color-primary);
+
+  font-size: calc(20px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.home-bowel-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.home-bowel-item {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 5px 0 12px;
+
+  border-bottom:
+    1px solid var(--color-border);
+}
+
+.home-bowel-item:last-child {
+  padding-bottom: 0;
+
+  border-bottom: none;
+}
+
+.home-bowel-information {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.home-bowel-information > strong {
+  font-size: calc(15px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.home-no-bowel-icon {
+  color: var(--color-diastolic);
+
+  background: #eaf2fa;
+}
+
+
+/* ============================================
+   4. グラフの表示期間
+   ============================================ */
+
+.chart-period-label {
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+  line-height: 1.6;
+
+  font-variant-numeric: tabular-nums;
+
+  text-align: center;
+}
+
+
+/* ============================================
+   5. 測定時間帯の選択
+   ============================================ */
+
+.chart-timing-selector {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 6px;
+}
+
+
+/* ============================================
+   6. 集計方法の選択
+   ============================================ */
+
+.chart-aggregation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.chart-aggregation-row label {
+  color: var(--color-muted);
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.chart-select {
+  min-width: 120px;
+  min-height: 38px;
+
+  padding: 7px 10px;
+
+  color: var(--color-text);
+
+  background: var(--color-background);
+
+  border:
+    1px solid var(--color-border);
+
+  border-radius: 8px;
+
+  font-size: calc(16px * var(--font-scale, 1));
+
+  appearance: auto;
+}
+
+.chart-select:focus {
+  outline: none;
+
+  border-color:
+    var(--color-primary);
+}
+
+
+/* ============================================
+   7. グラフ本体
+   ============================================ */
+
+.bp-chart-container {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  height: 265px;
+
+  margin: 0;
+}
+
+.bp-chart-container
+.recharts-responsive-container {
+  min-width: 0;
+}
+
+.bp-chart-container
+.recharts-wrapper {
+  outline: none;
+}
+
+.bp-chart-container
+.recharts-surface {
+  overflow: visible;
+}
+
+
+/* ============================================
+   8. グラフの凡例
+   ============================================ */
+
+.home-chart-legend {
+  flex-wrap: wrap;
+
+  row-gap: 8px;
+  column-gap: 12px;
+}
+
+.pulse-dot {
+  background:
+    var(--color-pulse);
+}
+
+.legend-dashed-line {
+  display: inline-block;
+
+  width: 18px;
+  height: 0;
+
+  border-top:
+    2px dashed var(--color-muted);
+}
+
+
+/* ============================================
+   9. グラフ操作の説明
+   ============================================ */
+
+.chart-interaction-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  color: var(--color-muted);
+
+  font-size: calc(10px * var(--font-scale, 1));
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+.chart-interaction-help svg {
+  flex-shrink: 0;
+}
+
+
+/* ============================================
+   10. グラフの表示設定
+   ============================================ */
+
+.chart-display-options {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 10px;
+}
+
+.chart-checkbox-label {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  min-height: 26px;
+
+  color: var(--color-text);
+
+  font-size: calc(13px * var(--font-scale, 1));
+
+  cursor: pointer;
+}
+
+.chart-checkbox-label input {
+  width: 18px;
+  height: 18px;
+
+  margin: 0;
+
+  accent-color:
+    var(--color-primary);
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+}
+
+
+/* ============================================
+   11. グラフの詳細表示
+   ============================================ */
+
+.bp-chart-tooltip {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  max-width: 260px;
+
+  padding: 12px;
+
+  color: var(--color-text);
+
+  background: var(--color-panel);
+
+  border:
+    1px solid var(--color-border);
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 4px 16px rgb(0 0 0 / 10%);
+
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.tooltip-title {
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 700;
+
+  white-space: normal;
+}
+
+.tooltip-caption {
+  color: var(--color-muted);
+
+  font-size: calc(10px * var(--font-scale, 1));
+}
+
+.tooltip-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  font-size: calc(11px * var(--font-scale, 1));
+
+  white-space: nowrap;
+}
+
+.tooltip-value-row strong {
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltip-moving-average {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding-top: 9px;
+
+  border-top:
+    1px solid var(--color-border);
+}
+
+
+/* ============================================
+   12. 選択期間の平均値
+   ============================================ */
+
+.home-period-summary {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding-top: 16px;
+
+  border-top:
+    1px solid var(--color-border);
+}
+
+.home-period-summary h4 {
+  margin: 0;
+
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+.period-average-value {
+  font-size: calc(25px * var(--font-scale, 1));
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.home-period-counts {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.home-period-counts > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 12px 8px;
+
+  background:
+    var(--color-background);
+
+  border-radius: 10px;
+}
+
+.home-period-counts > div > span {
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+}
+
+.home-period-counts strong {
+  font-size: calc(24px * var(--font-scale, 1));
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.home-period-counts small {
+  margin-left: 4px;
+
+  color: var(--color-muted);
+
+  font-size: calc(11px * var(--font-scale, 1));
+  font-weight: 400;
+}
+
+
+/* ============================================
+   13. 他画面へのリンク
+   ============================================ */
+
+.home-analysis-link-panel {
+  gap: 12px;
+}
+
+
+/* ============================================
+   14. 小型スマートフォン
+   ============================================ */
+
+@media (max-width: 360px) {
+  .bp-chart-container {
+    height: 230px;
+  }
+
+  .period-average-value {
+    font-size: calc(21px * var(--font-scale, 1));
+  }
+
+  .home-chart-legend {
+    column-gap: 8px;
+  }
+
+  .home-chart-legend span {
+    font-size: calc(10px * var(--font-scale, 1));
+  }
+
+  .bp-chart-tooltip {
+    max-width: 220px;
+
+    padding: 9px;
+  }
+}
+
+
+/* ============================================
+   15. PC・大型画面
+   ============================================ */
+
+@media (min-width: 640px) {
+  .bp-chart-container {
+    height: 340px;
+  }
+
+  .period-average-value {
+    font-size: calc(32px * var(--font-scale, 1));
+  }
+
+  .chart-display-options {
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+  }
+}
+
+/* ============================================================
+   STEP7-1
+   ホーム画面の見出し・記録ボタン・今日の記録状況
+   ============================================================ */
+
+
+/* ============================================================
+   ホーム見出し
+   ============================================================ */
+
+.home-page-heading {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+}
+
+.home-heading-information {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.home-heading-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: calc(24px * var(--font-scale, 1));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.home-heading-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-muted);
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.home-heading-date svg {
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   記録するボタン
+   ============================================================ */
+
+.home-record-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 52px;
+
+  padding: 10px 8px;
+
+  color: #ffffff;
+  background: var(--color-primary);
+
+  border: 1px solid var(--color-primary);
+  border-radius: 13px;
+
+  font-size: calc(16px * var(--font-scale, 1));
+  font-weight: 700;
+  line-height: 1.3;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.home-record-button svg {
+  flex-shrink: 0;
+}
+
+.home-record-button:hover {
+  color: #ffffff;
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.home-record-button:active {
+  transform: scale(0.98);
+}
+
+
+/* ============================================================
+   今日の記録状況
+   ============================================================ */
+
+.today-record-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  width: 100%;
+  min-height: 42px;
+
+  padding: 8px 12px;
+
+  color: var(--color-text);
+  background: var(--color-panel);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+
+/* 見出し */
+
+.today-status-title {
+  flex-shrink: 0;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+}
+
+
+/* 血圧グループ */
+
+.today-status-bp-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+
+  flex: 1 1 auto;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+
+/* 各記録項目 */
+
+.today-status-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  gap: 3px;
+
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.today-status-item svg {
+  flex-shrink: 0;
+}
+
+.today-status-bp-label {
+  gap: 4px;
+}
+
+.today-status-bowel-group {
+  gap: 4px;
+}
+
+
+/* 血圧とお通じの区切り線 */
+
+.today-status-divider {
+  display: block;
+
+  flex: 0 0 1px;
+
+  width: 1px;
+  height: 21px;
+
+  background: var(--color-border);
+}
+
+
+/* ============================================================
+   アイコンの色
+   ============================================================ */
+
+.today-status-heart-icon {
+  color: var(--color-systolic);
+}
+
+.today-status-morning-icon {
+  color: #e99a36;
+}
+
+.today-status-night-icon {
+  color: #4889c7;
+}
+
+.today-status-bowel-icon {
+  color: #9870c9;
+}
+
+
+/* ============================================================
+   記録済み・未記録
+   ============================================================ */
+
+.today-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 15px;
+  height: 15px;
+}
+
+.today-status-completed {
+  color: var(--color-primary);
+}
+
+.today-status-pending {
+  color: var(--color-muted);
+  opacity: 0.65;
+}
+
+.today-status-loading {
+  color: var(--color-muted);
+  font-size: calc(13px * var(--font-scale, 1));
+}
+
+
+/* ============================================================
+   小型スマートフォン
+   ============================================================ */
+
+@media (max-width: 420px) {
+  .home-page-heading {
+    gap: 10px;
+  }
+
+  .today-record-status {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .today-status-bp-group {
+    gap: 5px;
+  }
+
+  .today-status-item {
+    gap: 2px;
+  }
+
+  .today-status-item svg:not(.today-status-indicator) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .today-status-indicator {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-page-heading {
+    gap: 8px;
+  }
+
+  .home-heading-title {
+    font-size: calc(22px * var(--font-scale, 1));
+  }
+
+  .home-heading-date {
+    font-size: calc(11px * var(--font-scale, 1));
+    gap: 3px;
+  }
+
+  .home-record-button {
+    gap: 5px;
+    font-size: calc(15px * var(--font-scale, 1));
+  }
+
+  .today-record-status {
+    gap: 4px;
+    padding: 8px 5px;
+  }
+
+  .today-status-title {
+    font-size: calc(11px * var(--font-scale, 1));
+  }
+
+  .today-status-item {
+    font-size: calc(11px * var(--font-scale, 1));
+    gap: 2px;
+  }
+
+  .today-status-bp-group {
+    gap: 3px;
+  }
+
+  .today-status-item svg:not(.today-status-indicator) {
+    width: 14px;
+    height: 14px;
+  }
+
+  .today-status-indicator {
+    width: 12px;
+    height: 12px;
+  }
+
+  .today-status-divider {
+    height: 18px;
+  }
+}
+
+
+/* ============================================================
+   PC・タブレット
+   ============================================================ */
+
+@media (min-width: 640px) {
+  .home-page-heading {
+    gap: 24px;
+  }
+
+  .home-heading-title {
+    font-size: calc(26px * var(--font-scale, 1));
+  }
+
+  .home-heading-date {
+    font-size: calc(13px * var(--font-scale, 1));
+  }
+
+  .home-record-button {
+    min-height: 56px;
+    font-size: calc(17px * var(--font-scale, 1));
+  }
+
+  .today-record-status {
+    min-height: 46px;
+    padding: 10px 16px;
+    gap: 16px;
+  }
+
+  .today-status-title,
+  .today-status-item {
+    font-size: calc(13px * var(--font-scale, 1));
+  }
+
+  .today-status-bp-group {
+    gap: 12px;
+  }
+}
